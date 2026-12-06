@@ -13,7 +13,7 @@ Use your Mac or phone as a remote for Android TV. Swipe to move between tiles, t
 3. **In Connection**, enter the TV’s address. If the TV shows **Pair device with pairing code**, use that part of the form first, then connect with the separate **connection port** the TV displays. For fixed-port debugging, use the port your TV exposes, often 5555. Approve this Mac when prompted on the TV.
 4. When the badge reads **Connected**, try an arrow or **OK**. Keep the launcher window open while using the remote. Press Control-C there to stop it. Next time, open the same launcher again.
 
-**Add a phone.** On the Mac, choose **Phone access**, enable it, then open the displayed address on your phone’s browser on the same Wi-Fi. Enter the six-digit code within five minutes. Generate a new code for each additional phone. Turning off phone access revokes the paired phones.
+**Add a phone.** On the Mac, choose **Phone access**, enable it, then open the displayed address on your phone’s browser on the same Wi-Fi. Enter the six-digit code within five minutes. Generate a new code for each additional phone. Turning off phone access revokes the phones paired to that launcher window. Keep one launcher window open per TV.
 
 ## Controls
 
