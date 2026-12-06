@@ -1,0 +1,58 @@
+.appearance-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.appearance-grid section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-start;
+}
+.appearance-grid p,
+#connection {
+  color: var(--muted);
+  line-height: 1.55;
+}
+#connection:not(:empty) {
+  margin-bottom: 20px;
+}
+.appearance-grid input {
+  display: block;
+  max-width: 100%;
+  padding: 6px;
+  color: var(--text);
+}
+.appearance-grid label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.appearance-grid input::file-selector-button {
+  background: var(--key);
+  color: var(--text);
+  border: 1px solid var(--edge);
+  padding: 8px 12px;
+  border-radius: 8px;
+  margin-right: 10px;
+}
+.buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+#preview {
+  max-width: 100%;
+  max-height: 42vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #111;
+}
+.feedback:empty {
+  display: none;
+}
+@media (max-width: 720px) {
+  .appearance-grid {
+    grid-template-columns: 1fr;
+  }
+}

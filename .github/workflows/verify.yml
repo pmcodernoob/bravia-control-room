@@ -26,10 +26,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0'
+          log-accepted-android-sdk-licenses: false
       - name: Build Android key helper
         run: |
           bash fast_input/build.sh
@@ -38,8 +42,7 @@ jobs:
         run: python3 -m unittest discover -s tests -v
       - name: Capture the dashboard and exercise it in Chromium
         run: |
-          npm install --prefix "$RUNNER_TEMP/browser-qa" --no-audit --no-fund --ignore-scripts playwright-core@1.55.0
-          NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules" node scripts/check-browser.cjs
+          python3 tests/browser_smoke.py --screenshot docs/control-room.png
       - name: Build and verify the download
         run: |
           python3 scripts/package.py
@@ -53,3 +56,40 @@ jobs:
             dist/SHA256SUMS.txt
             docs/control-room.png
             fast_input/remote-input.jar
+
+  mac-download:
+    needs: build
+    runs-on: macos-15
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {name: verified-release}
+      - name: Open the extracted download and verify first-run owner access
+        shell: bash
+        run: |
+          set -eu
+          mkdir "$RUNNER_TEMP/clean-room"
+          unzip -q dist/BRAVIA-Control-Room-macOS.zip -d "$RUNNER_TEMP/clean-room"
+          cd "$RUNNER_TEMP/clean-room/BRAVIA-Control-Room-macOS"
+          test -x "Open Control Room.command"
+          # Startup smoke test uses an inert executable in place of a physical TV connection.
+          BRAVIA_ADB=/usr/bin/true "./Open Control Room.command" --port 0 --no-browser > "$RUNNER_TEMP/control-start.log" 2>&1 &
+          pid=$!
+          trap 'kill "$pid" 2>/dev/null || true' EXIT
+          python3 - "$RUNNER_TEMP/control-start.log" <<'PY'
+          import http.cookiejar, json, pathlib, re, sys, time, urllib.request
+          log = pathlib.Path(sys.argv[1])
+          for _ in range(100):
+              match = re.search(r"http://127\.0\.0\.1:\d+/bootstrap/\S+", log.read_text())
+              if match:
+                  break
+              time.sleep(.1)
+          else:
+              raise SystemExit("Mac launcher did not start the board")
+          browser = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+          with browser.open(match[0], timeout=5) as response:
+              base = response.geturl()
+          with browser.open(base + "api/state", timeout=5) as response:
+              state = json.load(response)
+          assert state["role"] == "mac" and not state["tv"]["connected"]
+          print("Fresh Mac download opened an authenticated board with no TV configured.")
+          PY
