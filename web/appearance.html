@@ -1,36 +1,75 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#151817">
-  <title>TV appearance · BRAVIA Control Room</title>
-  <link rel="stylesheet" href="/control.css">
-  <link rel="stylesheet" href="/appearance.css">
-  <script src="/appearance.js" defer></script>
-</head>
-<body>
-  <header><div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> BRAVIA <span>Control Room</span></div><a href="/">← Remote</a></header>
-  <main>
-    <div class="heading"><h1>TV appearance</h1></div>
-    <p id="connection" role="status">Checking TV connection…</p>
-    <div class="appearance-grid">
-      <section class="panel">
-        <h2>Wallpaper</h2>
-        <p>Add a picture to the CleanYourTV gallery, then choose it on your TV.</p>
-        <label for="photo">Picture from this Mac</label>
-        <input type="file" id="photo" accept="image/jpeg,image/png,image/webp" disabled>
-        <canvas id="preview" hidden aria-label="Selected wallpaper preview"></canvas>
-        <div class="buttons"><button id="upload" class="primary" disabled>Add to TV gallery</button><button id="launcher" disabled>Open launcher settings</button></div>
-        <p id="wall-message" class="feedback" role="status" aria-live="polite"></p>
-      </section>
-      <section class="panel">
-        <h2>Screensaver</h2>
-        <p>Choose an installed screensaver or adjust its idle settings using your TV’s remote.</p>
-        <button id="screensaver" disabled>Open TV screensaver settings</button>
-        <p id="saver-message" class="feedback" role="status" aria-live="polite"></p>
-      </section>
-    </div>
-  </main>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#151817" />
+    <title>TV appearance · BRAVIA Control Room</title>
+    <link rel="stylesheet" href="/control.css" />
+    <link rel="stylesheet" href="/appearance.css" />
+    <script src="/appearance.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        BRAVIA <span>Control Room</span>
+      </div>
+      <a href="/">← Remote</a>
+    </header>
+    <main>
+      <div class="heading"><h1>TV appearance</h1></div>
+      <p id="connection" role="status">Checking TV connection…</p>
+      <div class="appearance-grid">
+        <section class="panel">
+          <h2>Wallpaper</h2>
+          <p>
+            Add a picture to the CleanYourTV gallery, then choose it on your TV.
+          </p>
+          <label for="photo">Picture from this Mac</label>
+          <input
+            type="file"
+            id="photo"
+            accept="image/jpeg,image/png,image/webp"
+            disabled
+          />
+          <canvas
+            id="preview"
+            hidden
+            aria-label="Selected wallpaper preview"
+          ></canvas>
+          <div class="buttons">
+            <button id="upload" class="primary" disabled>
+              Add to TV gallery</button
+            ><button id="launcher" disabled>Open launcher settings</button>
+          </div>
+          <p
+            id="wall-message"
+            class="feedback"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </section>
+        <section class="panel">
+          <h2>Screensaver</h2>
+          <p>
+            Choose an installed screensaver or adjust its idle settings using
+            your TV’s remote.
+          </p>
+          <button id="screensaver" disabled>
+            Open TV screensaver settings
+          </button>
+          <p
+            id="saver-message"
+            class="feedback"
+            role="status"
+            aria-live="polite"
+          ></p>
+        </section>
+      </div>
+    </main>
+  </body>
 </html>

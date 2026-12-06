@@ -106,7 +106,7 @@ def main():
             print("Browser checks passed for D-pad, app launch, phone access, phone pairing and mobile layout.")
             if args.screenshot:
                 args.screenshot.parent.mkdir(parents=True,exist_ok=True)
-                subprocess.run(flags+["--window-size=1280,790","--virtual-time-budget=1500","--screenshot="+str(args.screenshot.resolve()),url],capture_output=True,timeout=45,check=True)
+                subprocess.run(flags+["--window-size=1280,850","--virtual-time-budget=1500","--screenshot="+str(args.screenshot.resolve()),url],capture_output=True,timeout=45,check=True)
                 if not args.screenshot.is_file() or args.screenshot.stat().st_size < 1000:
                     raise RuntimeError("Chrome did not save the screenshot.")
                 print("Screenshot saved to", args.screenshot)
