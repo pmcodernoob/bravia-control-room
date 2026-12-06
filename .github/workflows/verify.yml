@@ -31,9 +31,11 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3
+        with:
+          packages: 'platforms;android-34 build-tools;34.0.0'
+          log-accepted-android-sdk-licenses: false
       - name: Build Android key helper
         run: |
-          sdkmanager --install 'platforms;android-34' 'build-tools;34.0.0' >/dev/null
           bash fast_input/build.sh
           test -s fast_input/remote-input.jar
       - name: Run bridge tests on a second platform
