@@ -135,6 +135,7 @@ class HTTPTests(unittest.TestCase):
         status, cookie, state = self.request("GET", "/api/state")
         self.assertEqual((status, state["role"], state["tv"]["host"]), (200, "guest", ""))
         self.assertTrue(cookie)
+        self.assertFalse(state["phonePairingAvailable"])
 
     def test_origin_host_and_csrf_gates(self):
         headers = self.mac()
@@ -156,6 +157,7 @@ class HTTPTests(unittest.TestCase):
         with patch("bridge.lan_ip", return_value="192.168.3.9"):
             status, cookie, guest = self.request("GET", "/api/state", mac_headers)
             self.assertEqual((status, guest["role"], guest["phone"]["code"]), (200, "guest", ""))
+            self.assertTrue(guest["phonePairingAvailable"])
             headers = dict(mac_headers, Cookie=cookie)
             headers["X-CSRF-Token"] = guest["csrf"]
             status, paired, _ = self.request("POST", "/api/join", headers, {"code": self.board.access.code})

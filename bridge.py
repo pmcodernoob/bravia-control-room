@@ -411,6 +411,7 @@ class Handler(BaseHTTPRequestHandler):
                         session = board.access.sessions[token]
                         headers.append(self.cookie(token))
                     state = board.state(*session)
+                    state["phonePairingAvailable"] = srv.channel == "lan"
                 self.send_json(200, state, headers)
                 return
             filename = "index.html" if path == "/" else path[1:]

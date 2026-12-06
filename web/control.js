@@ -34,6 +34,14 @@ function render() {
   const owner = state.role === "mac", guest = state.role === "guest", online = Boolean(state.tv?.connected && !guest);
   el("host").hidden = el("appearance").hidden = !owner;
   el("guest").hidden = !guest;
+  if (guest) {
+    const phonePairing = state.phonePairingAvailable;
+    el("join").hidden = !phonePairing;
+    el("guest-title").textContent = phonePairing ? "Pair this phone" : "Open Control Room on your Mac";
+    el("guest-help").textContent = phonePairing
+      ? "On your Mac, open Phone access to get a one-time code."
+      : "Close the old Control Room Terminal window, then double-click Open Control Room.command. It opens a new, signed-in browser tab.";
+  }
   el("board").hidden = guest;
   el("badge").textContent = online ? "TV connected" : (state.tv?.host ? "TV offline" : "TV unpaired");
   el("badge").classList.toggle("online",online);

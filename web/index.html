@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark"><title>BRAVIA Control Room</title><link rel="stylesheet" href="/control.css"><script src="/control.js" defer></script></head>
 <body><header><div class="brand"><b class="mark" aria-hidden="true">Ⅲ</b> BRAVIA <span>Control Room</span></div><nav id="host" hidden><button id="phones">Phone access</button><button id="connection">Connection</button></nav></header>
-<main><section class="panel signup" id="guest" hidden><h1>Pair this phone</h1><p>On your Mac, open Phone access to get a one-time code.</p><form id="join"><label>Pairing code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label><button class="primary">Pair phone</button><p class="feedback" role="status"></p></form></section>
+<main><section class="panel signup" id="guest" hidden><h1 id="guest-title">Pair this phone</h1><p id="guest-help">On your Mac, open Phone access to get a one-time code.</p><form id="join"><label>Pairing code<input name="code" required inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></label><button class="primary">Pair phone</button><p class="feedback" role="status"></p></form></section>
 <div id="board">
 <div class="heading"><div><div class="eyebrow">Living room</div><h1>TV remote</h1></div><span id="badge" class="badge">Connecting…</span></div>
 <p id="notice" hidden></p>

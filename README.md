@@ -4,7 +4,7 @@ Use your Mac or phone as a remote for Android TV. Swipe to move between tiles, t
 
 **[Download for Mac](https://github.com/pmcodernoob/bravia-control-room/releases/latest/download/BRAVIA-Control-Room-macOS.zip)** · [Releases and checksums](https://github.com/pmcodernoob/bravia-control-room/releases) · [Report a problem](https://github.com/pmcodernoob/bravia-control-room/issues)
 
-![Control Room dashboard with its directional pad, trackpad, app dock and TV appearance link](docs/control-room.png)
+![Control Room dashboard showing a sample TV connection, directional pad, trackpad and app dock](docs/control-room.png)
 
 ## Pair your first TV
 
@@ -42,7 +42,7 @@ During use, the board communicates with your Mac, paired browser and selected TV
 | Cannot connect | Wake the TV and recheck its current IP and debugging port. Look for a debugging prompt on the TV. Some TVs support only USB debugging or block network ADB. |
 | Pairing succeeded but the TV is offline | Reopen Wireless debugging. The port beside the six-digit code is only for pairing. Enter the connection port in the top form. |
 | Mac works but phone will not connect | Use the address in **Phone access**. Allow local network access when prompted. Guest Wi-Fi may isolate devices even when both have internet. |
-| The Mac browser asks for a phone code | Use the tab opened by the launcher. If another browser already consumed the one-time owner link, stop and reopen the launcher. |
+| The Mac browser asks you to reopen Control Room | Use the tab opened by the launcher. If another browser already consumed the one-time owner link, stop and reopen the launcher. |
 | macOS asks whether to open the downloaded launcher | Review the source or checksum. If you trust it, approve this individual launcher in System Settings → Privacy & Security. |
 | Pointer is unavailable | Use swipe navigation. Mouse support depends on the TV firmware. |
 

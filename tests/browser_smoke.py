@@ -48,13 +48,16 @@ window.addEventListener("load",async()=>{
     by("enable","phone-enable").click();
     await eventually(()=>by("code","phone-code").textContent==="123456");
     by("phoneDialog","phones-dialog").close();
-    fixture.role="guest";await refresh();
+    fixture.role="guest";fixture.phonePairingAvailable=false;await refresh();
     const join=by("join","join-form");
+    assert(join.hidden && by("guest-help").textContent.includes("Open Control Room.command"),"Mac session recovery");
+    fixture.phonePairingAvailable=true;await refresh();
+    assert(!join.hidden,"phone pairing form");
     join.elements.code.value="123456";join.requestSubmit();
     await eventually(()=>fixture.role==="phone");
     await eventually(()=>by("guest","join-area").hidden);
     assert(by("appearance").hidden && by("mouse","mode-mouse").hidden,"host-only controls");
-    assert(document.documentElement.scrollWidth<=innerWidth,"mobile overflow");
+    assert(document.documentElement.scrollWidth<=document.documentElement.clientWidth + 1,"mobile overflow");
     document.documentElement.dataset.testResult="pass";
   } catch(e) {document.documentElement.dataset.testResult="fail: "+e.message;}
 });
